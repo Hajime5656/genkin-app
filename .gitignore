@@ -1,0 +1,4 @@
+CODEX_TASK*.md
+*.csv
+*.bak
+.env
