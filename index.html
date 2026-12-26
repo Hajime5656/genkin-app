@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#1d6558">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="description" content="財布の現金を記録する、端末内保存のおこづかい帳">
+  <meta name="description" content="日々の支出を記録する、端末内保存のおこづかい帳">
   <title>おこづかい帳</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icons/icon-180.png">
@@ -17,7 +17,7 @@
 </head>
 <body>
   <main>
-    <header class="brand"><span class="brand-mark" aria-hidden="true">¥</span><div><h1>おこづかい帳</h1><p>財布のお金を、ひと目で。</p></div><span class="local-badge">端末に保存</span></header>
+    <header class="brand"><span class="brand-mark" aria-hidden="true">¥</span><div><h1>おこづかい帳</h1><p>日々の支出を、こつこつと。</p></div><span class="local-badge">端末に保存</span></header>
     <div id="status" class="status" role="status" aria-live="polite"></div>
     <section id="recovery" class="card" hidden>
       <h2>保存データを読み込めませんでした</h2>
@@ -25,30 +25,16 @@
       <button id="download-broken" type="button" class="secondary">元の保存データを退避</button>
       <label class="file-label">バックアップ CSV を選ぶ<input id="recovery-file" type="file" accept=".csv,text/csv"></label>
     </section>
-    <section id="onboarding" class="card" hidden>
-      <p class="eyebrow">はじめに</p><h2>いま、財布にいくらありますか？</h2><p class="muted">この金額から現金の記録を始めます。</p>
-      <form id="opening-form">
-        <label for="opening-date">開始日</label><input id="opening-date" type="date" required>
-        <label for="opening-amount">財布にある金額（円）</label><input id="opening-amount" type="text" inputmode="numeric" pattern="[0-9]+" placeholder="例：10000" required>
-        <button type="submit">この残高で始める</button>
-      </form>
-      <label class="file-label">CSV から復元する<input id="opening-file" type="file" accept=".csv,text/csv"></label>
-    </section>
     <div id="workspace" hidden>
-      <section class="balance-card" aria-label="現在の残高"><p>現在の手元現金</p><div class="balance-value"><span id="balance">0</span><span class="yen">円</span></div><p id="balance-note">全期間の記録から計算</p></section>
+      <section class="total-card" aria-label="今月の支出合計"><p>今月の支出合計</p><div class="total-value"><span id="current-total">0</span><span class="yen">円</span></div><p id="current-month"></p></section>
       <nav class="tabs" aria-label="画面の切りかえ"><button type="button" data-tab="entry" aria-current="page">記録する</button><button type="button" data-tab="history">一覧</button><button type="button" data-tab="settings">設定</button></nav>
       <section id="entry" class="card tab-panel">
-        <div class="section-head"><h2 id="entry-title">現金を記録</h2><button id="cancel-edit" class="text-button" type="button" hidden>修正をやめる</button></div>
+        <div class="section-head"><h2 id="entry-title">支出を記録</h2><button id="cancel-edit" class="text-button" type="button" hidden>修正をやめる</button></div>
         <form id="entry-form">
-          <fieldset id="type-options"><legend>種類</legend><div class="segmented"><label><input type="radio" name="type" value="支出" checked><span>支出</span></label><label><input type="radio" name="type" value="補充"><span>補充</span></label><label><input type="radio" name="type" value="残高合わせ"><span>残高合わせ</span></label></div></fieldset>
-          <p id="opening-edit-note" class="muted" hidden>開始残高の修正です。開始日は、ほかの記録の日付以前にしてください。</p>
           <label for="record-date">日付</label><input id="record-date" type="date" required>
           <label id="amount-label" for="record-amount">金額（円）</label><input id="record-amount" type="text" inputmode="numeric" pattern="[0-9]+" required placeholder="0">
-          <div id="adjustment-direction-field" hidden><label for="adjustment-direction">差額の向き</label><select id="adjustment-direction"><option value="1">現金を増やす（＋）</option><option value="-1">現金を減らす（−）</option></select></div>
-          <p id="adjustment-hint" class="hint" hidden>選んだ日の終わりの残高と比べて、差額だけを記録します。後日、過去の記録を直しても、この差額は変わりません。</p>
           <div id="account-field"><label for="record-account">科目</label><select id="record-account" required></select></div>
           <label for="record-memo">内容 <span class="muted">（任意）</span></label><input id="record-memo" type="text" maxlength="2000" placeholder="例：お昼ごはん">
-          <p id="edit-adjustment-hint" class="hint" hidden>保存済みの差額を直接修正します。金額と「増やす・減らす」を選んでください。</p>
           <button id="save-record" type="submit">記録を保存</button>
           <button id="delete-record" class="danger secondary" type="button" hidden>この記録を削除</button>
         </form>

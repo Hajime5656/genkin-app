@@ -2,7 +2,7 @@
   "id": "./",
   "name": "おこづかい帳",
   "short_name": "おこづかい帳",
-  "description": "財布の現金を記録する端末内保存のおこづかい帳",
+  "description": "日々の支出を記録する端末内保存のおこづかい帳",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",
